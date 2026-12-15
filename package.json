@@ -1,0 +1,19 @@
+{
+  "name": "ais-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "mock": "node scripts/mock-ais.js",
+    "purge": "node --env-file=.env scripts/purge.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.26.7"
+  }
+}
