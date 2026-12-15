@@ -21,13 +21,13 @@ in a second terminal.
 
 ## Settings (.env)
 
-| Name | Meaning |
-| --- | --- |
-| POLL_INTERVAL_SECONDS | time between polls |
-| AIS_URL, AIS_AUTH_HEADER | source endpoint, optional Authorization header |
-| AIS_TIMEZONE | zone of the `date` field from the source. **Check this.** |
-| DEFAULT_TIMEZONE | output zone when a request has no `tz` |
-| MAX_RANGE_HOURS | largest range for one playback request |
+| Name                     | Meaning                                                   |
+| ------------------------ | --------------------------------------------------------- |
+| POLL_INTERVAL_SECONDS    | time between polls                                        |
+| AIS_URL, AIS_AUTH_HEADER | source endpoint, optional Authorization header            |
+| AIS_TIMEZONE             | zone of the `date` field from the source. **Check this.** |
+| DEFAULT_TIMEZONE         | output zone when a request has no `tz`                    |
+| MAX_RANGE_HOURS          | largest range for one playback request                    |
 
 ## MySQL 8 login error
 
