@@ -19,6 +19,16 @@ Needs Node.js 20.6+ and MariaDB 10.5+ or MySQL 8.0+. Uses the `mysql2` driver.
 Tables are created on startup. To try it without the real AIS server, run `pnpm mock`
 in a second terminal.
 
+## Run with PM2
+
+    npm install -g pm2
+    pm2 start ecosystem.config.cjs
+    pm2 logs ais-tracker
+    pm2 restart ais-tracker     # after changing .env or the code
+    pm2 save                    # remember the process list
+
+`ecosystem.config.cjs` also has an optional, commented-out daily purge entry.
+
 ## Settings (.env)
 
 | Name                     | Meaning                                                   |
