@@ -22,7 +22,7 @@ export async function aggregate({ mode, size, offset, from, to, vesselId }) {
          FROM (SELECT *, ${bucket} AS bucket ${where}) p
        ) t WHERE n = 1 ORDER BY vessel_id, bucket`
       : `SELECT vessel_id, ${bucket} AS bucket,
-         AVG(lat) AS lat, AVG(lon) AS lon, AVG(speed) AS speed,
+         ROUND(AVG(lat), 6) AS lat, ROUND(AVG(lon), 6) AS lon, ROUND(AVG(speed), 2) AS speed,
          AVG(SIN(RADIANS(heading))) AS y, AVG(COS(RADIANS(heading))) AS x,
          COUNT(*) AS samples
        ${where} GROUP BY vessel_id, bucket ORDER BY vessel_id, bucket`;
