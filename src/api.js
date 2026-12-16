@@ -9,6 +9,40 @@ class BadRequest extends Error {
   status = 400;
 }
 
+class NotFound extends Error {
+  status = 404;
+}
+
+// the vessel to filter on: vessel_id, imo or mmsi (only one of them), as a vessel_id
+async function resolveVessel(q) {
+  const given = ["vessel_id", "imo", "mmsi"].filter(
+    (name) => q[name] !== undefined,
+  );
+  if (given.length === 0) return undefined;
+  if (given.length > 1)
+    throw new BadRequest("use only one of vessel_id, imo, mmsi");
+
+  const name = given[0];
+  const value = q[name];
+  if (typeof value !== "string" || !value.trim()) {
+    throw new BadRequest(`${name} must be one non-empty value`);
+  }
+  if (name === "vessel_id") return value;
+
+  // name comes from the fixed list above, so it is safe in the SQL
+  const rows = await query(`SELECT vessel_id FROM vessels WHERE ${name} = ?`, [
+    value.trim(),
+  ]);
+  if (rows.length === 0)
+    throw new NotFound(`no vessel with ${name} ${value.trim()}`);
+  if (rows.length > 1) {
+    throw new BadRequest(
+      `${name} matches several vessels (${rows.map((r) => r.vessel_id).join(", ")}), use vessel_id`,
+    );
+  }
+  return rows[0].vessel_id;
+}
+
 function zoneOf(query) {
   if (query.tz === undefined) return config.defaultZone;
   const zone = parseZone(query.tz);
@@ -73,10 +107,7 @@ app.get("/api/positions", async (req, res) => {
 
   const step = intOf(req.query, "step", 0, 86400); // seconds, 0 = all points
   const lookback = intOf(req.query, "lookback", 3600, 86400);
-  const vesselId = req.query.vessel_id;
-  if (vesselId !== undefined && typeof vesselId !== "string") {
-    throw new BadRequest("only one vessel_id is allowed");
-  }
+  const vesselId = await resolveVessel(req.query);
 
   const from = toSql(start);
   const to = toSql(end);

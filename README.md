@@ -68,7 +68,8 @@ To run it daily on Windows (Command Prompt, change the path):
 
 Optional for `/api/positions`:
 
-- `vessel_id`: one vessel only
+- `vessel_id`, `imo` or `mmsi`: one vessel only (use just one of them). Works with every mode below,
+  including `group=time`. An unknown IMO/MMSI gives 404; one that matches several `vessel_id` gives 400.
 - `step`: at most one point per N seconds (default 0, all points)
 - `lookback`: seconds to search before `start` for each vessel's last point (default 3600, 0 to disable)
 
