@@ -83,6 +83,11 @@ app.get("/api/positions", async (req, res) => {
   const { pos, interval, group = "vessel" } = req.query;
   if (group !== "vessel" && group !== "time")
     throw new BadRequest("group must be vessel or time");
+  const fill = req.query.fill ?? "none";
+  if (fill !== "none" && fill !== "last")
+    throw new BadRequest("fill must be none or last");
+  if (fill === "last" && group !== "time")
+    throw new BadRequest("fill needs group=time");
   if (group === "time" && interval === undefined)
     throw new BadRequest("group=time needs interval");
 
@@ -110,6 +115,7 @@ app.get("/api/positions", async (req, res) => {
           to,
           vesselId,
           zone,
+          fill,
         }),
       });
     }

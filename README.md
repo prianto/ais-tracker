@@ -90,12 +90,15 @@ A point returned because of `lookback` has a `time` earlier than `start`.
 
     GET /api/positions?start=1796058000&end=1796144399&tz=%2B07%3A00&interval=halfhour&group=time
 
-Returns `frames`, one per interval, each with all vessels. `group=time` needs `interval`.
+Returns `frames`, one per interval. `group=time` needs `interval`.
 
-- `status: "reported"`: the vessel has data in this interval.
-- `status: "last_known"`: no data in this interval, so the previous position is repeated.
-  `data_time` says when it was recorded and `age_seconds` how old it was at the frame time.
-- A vessel is missing from frames earlier than its first stored record.
+- By default (`fill=none`) a frame lists only the vessels that have data in that interval.
+  A frame with no data has an empty `vessels` list, so the timeline stays regular.
+- To connect a vessel's points in a viewer, join two only when their `epoch` values are
+  exactly one interval apart (1800 or 3600 seconds). A larger difference is a gap.
+- `fill=last` lists every known vessel in every frame. A vessel without data in that interval
+  has `status: "last_known"`, its previous position, `data_time` (when it was recorded)
+  and `age_seconds`; the others have `status: "reported"`.
 - There are no frames in the future.
 
 The API has no authentication. Add it before exposing this outside your network.
